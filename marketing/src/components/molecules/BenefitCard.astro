@@ -1,0 +1,18 @@
+---
+interface Props {
+  tone: "quality" | "native" | "cost";
+  title: string;
+  description: string;
+}
+
+const { tone, title, description } = Astro.props;
+---
+
+<article class:list={["benefit", `benefit-${tone}`]}>
+  <p class="benefit-number">
+    <slot name="metric" />
+  </p>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <slot />
+</article>

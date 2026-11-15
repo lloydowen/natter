@@ -1,0 +1,26 @@
+---
+import "@/styles/marketing.css";
+import Base from "@/layouts/Base.astro";
+import SiteHeader from "@/components/sections/SiteHeader.astro";
+---
+
+<Base title="Page not found — Natter">
+  <div class="marketing-site holding-page">
+    <SiteHeader />
+    <main>
+      <section class="hero" aria-labelledby="not-found-title">
+        <div class="hero-copy">
+          <h1 id="not-found-title">
+            Nobody’s
+            <br />
+            <span>in this room.</span>
+          </h1>
+          <p class="intro">That page doesn’t exist, or it has moved.</p>
+          <a class="primary-link" href="/">
+            Back to Natter
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Base>

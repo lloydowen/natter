@@ -1,0 +1,17 @@
+---
+import GitHubIcon from "@/components/particles/GitHubIcon.astro";
+import Brand from "@/components/molecules/Brand.astro";
+import { site } from "@/lib/site";
+---
+
+<header class="site-header">
+  <Brand />
+  <a
+    class="icon-link"
+    href={site.github}
+    aria-label="Natter on GitHub"
+    title="Natter on GitHub"
+  >
+    <GitHubIcon />
+  </a>
+</header>

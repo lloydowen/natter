@@ -1,9 +1,20 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Natter marketing
 
-## This is NOT the Next.js you know
+The marketing site for Natter at natter.talk. Astro, prerendered to static HTML and served from Cloudflare Workers. `README.md` has the detail.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Commands
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+```sh
+pnpm dev
+pnpm lint
+pnpm format:check
+pnpm build    # astro check → astro build. Run before committing.
+```
 
-<!-- END:nextjs-agent-rules -->
+Every push to `main` that touches `marketing/` deploys to production through `.forgejo/workflows/deploy-marketing.yml`. There is no staging site.
+
+## Rules
+
+- Astro components only. No React or other framework JavaScript, and no Tailwind or other CSS framework.
+- The built site must not reveal its tooling. Follow "No tooling fingerprints" in `README.md`: plain CSS files rather than component `<style>` blocks, `<script is:inline>` rather than processed scripts, no `client:*` islands. `grep -ri astro dist` should print nothing after a build.
+- Copy and shared values (URLs, platforms, price) live in `src/lib/site.ts`.

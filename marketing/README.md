@@ -5,23 +5,37 @@ video calls, 4K 60 fps screen sharing, and performance-first native apps without
 
 ## Structure
 
-- `app/`: route composition, metadata, and the global theme.
-- `components/ui/`: shadcn-style Button and Badge primitives with variants and `cn`.
-- `components/particles/`: small visual pieces, brand marks, and illustration artwork.
-- `components/molecules/`: composed pieces such as Brand, BenefitCard, and the interactive hero.
-- `components/sections/`: page sections and header.
-- `components/marketing/marketing.css`: styles scoped to `.marketing-site`, including responsive layouts and illustration effects.
-- `lib/site.ts`: shared URLs, platforms, managed-hosting price, and metadata copy.
+An [Astro](https://astro.build) site, prerendered to static HTML. There is no
+framework JavaScript and no CSS framework.
 
-The manual shadcn-compatible setup uses Tailwind CSS v4, Radix Slot, CVA,
-and the standard `components.json` aliases. Use `pnpm dlx shadcn@latest add <component>`
-to add further primitives. Colours follow [shadcn's semantic tokens](https://ui.shadcn.com/docs/theming)
-(`primary`, `secondary`, `muted-foreground`, `border`, `ring`, and so on).
-Natter's periwinkle and lime palette lives in `app/globals.css`; specialist
-illustration shading stays in the marketing styles and artwork.
+- `src/pages/`: the home page and the 404 page.
+- `src/layouts/Base.astro`: document head and metadata.
+- `src/components/particles/`: small visual pieces, brand marks, icons, and illustration artwork.
+- `src/components/molecules/`: composed pieces such as Brand, BenefitCard, and the interactive hero.
+- `src/components/sections/`: page sections and header.
+- `src/styles/global.css`: the reset and Natter's periwinkle and lime colour tokens.
+- `src/styles/marketing.css`: styles scoped to `.marketing-site`, including responsive layouts and illustration effects.
+- `src/lib/site.ts`: shared URLs, platforms, managed-hosting price, and metadata copy.
+- `src/lib/icons.ts`: the outline icons, rendered inline by `Icon.astro`.
 
-Most components render on the server. Only the pointer-responsive hero illustration
-uses a client boundary. Motion respects reduced-motion preferences.
+The only script is a few lines of inline JavaScript that tilt the hero
+illustration towards the pointer. Motion respects reduced-motion preferences.
+
+## No tooling fingerprints
+
+The shipped HTML and CSS should not reveal how the site is built, so tools such
+as Wappalyzer have nothing to report beyond Cloudflare itself. To keep it that way:
+
+- Style with the plain CSS files in `src/styles/`. A `<style>` block in a
+  component makes Astro add `data-astro-cid-*` attributes.
+- Write scripts as `<script is:inline>`. Processed scripts are emitted as
+  bundles with `astro` in the file name.
+- Don't add UI framework components or `client:*` directives, which render
+  `<astro-island>` elements.
+- Don't add a `generator` meta tag, and keep `build.assets` set so nothing is
+  served from `/_astro/`.
+
+After a build, `grep -ri astro dist` should print nothing.
 
 ## Development
 
@@ -30,11 +44,11 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:4321.
 
 ## Production / Cloudflare Workers
 
-`pnpm build` writes a static export to `out/`, and `wrangler.jsonc` serves that
+`pnpm build` writes the static site to `dist/`, and `wrangler.jsonc` serves that
 directory from Cloudflare Workers on **natter.talk**. There is no Worker script
 and nothing to configure at runtime.
 
@@ -51,7 +65,6 @@ pnpm exec wrangler deploy
 
 ```sh
 pnpm lint
-pnpm exec tsc --noEmit
 pnpm format:check
 pnpm build
 ```

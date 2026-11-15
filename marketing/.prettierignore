@@ -1,6 +1,5 @@
-.next/
-node_modules/
-next-env.d.ts
-pnpm-lock.yaml
-out/
+dist/
+.astro/
 .wrangler/
+node_modules/
+pnpm-lock.yaml

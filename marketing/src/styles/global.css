@@ -1,0 +1,75 @@
+/* Natter's dark brand theme. */
+:root {
+  color-scheme: dark;
+  --background: #111113;
+  --foreground: #f2f1ee;
+  --card: #1c202a;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #8aaaf5;
+  --primary-foreground: var(--background);
+  --secondary: #d5f58a;
+  --secondary-foreground: var(--background);
+  --secondary-muted-foreground: #354024;
+  --muted: #252630;
+  --muted-foreground: #a6a6af;
+  --accent: #252d42;
+  --accent-foreground: var(--foreground);
+  --destructive: #f87272;
+  --border: #ffffff20;
+  --input: var(--border);
+  --ring: var(--primary);
+  --radius: 0.75rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 12px);
+}
+
+/* A small reset, so every browser starts from the same place. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--border);
+}
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 6px;
+}
+strong {
+  font-weight: bolder;
+}
+small {
+  font-size: 80%;
+}
+svg {
+  display: block;
+}
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}

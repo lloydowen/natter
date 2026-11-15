@@ -1,0 +1,22 @@
+---
+import "@/styles/marketing.css";
+import Base from "@/layouts/Base.astro";
+import SiteHeader from "@/components/sections/SiteHeader.astro";
+import HeroSection from "@/components/sections/HeroSection.astro";
+import ProductPreviewSection from "@/components/sections/ProductPreviewSection.astro";
+import SelfHostingSection from "@/components/sections/SelfHostingSection.astro";
+import BenefitsSection from "@/components/sections/BenefitsSection.astro";
+import { site } from "@/lib/site";
+---
+
+<Base canonical={site.url}>
+  <div class="marketing-site holding-page">
+    <SiteHeader />
+    <main>
+      <HeroSection />
+      <ProductPreviewSection />
+      <SelfHostingSection />
+      <BenefitsSection />
+    </main>
+  </div>
+</Base>

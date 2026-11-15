@@ -1,0 +1,47 @@
+---
+import BenefitCard from "@/components/molecules/BenefitCard.astro";
+import SignalBars from "@/components/particles/SignalBars.astro";
+import DeviceFamily from "@/components/particles/DeviceFamily.astro";
+import { site } from "@/lib/site";
+---
+
+<section class="benefits" aria-labelledby="benefits-title">
+  <div class="benefits-heading">
+    <h2 id="benefits-title">Better calls. Smaller bills.</h2>
+  </div>
+  <div class="benefits-grid">
+    <BenefitCard
+      tone="quality"
+      title="Screen sharing that keeps up."
+      description="Sharp text. Smooth motion. Video powered by LiveKit."
+    >
+      <Fragment slot="metric">
+        4K<span class="fps-stamp">60 fps</span>
+      </Fragment>
+      <SignalBars />
+    </BenefitCard>
+    <BenefitCard
+      tone="native"
+      title="Native apps. No Electron."
+      description={`${site.platforms.join(", ")}. Performance first.`}
+    >
+      <Fragment slot="metric">
+        Native<span class="native-period">.</span>
+      </Fragment>
+      <DeviceFamily />
+    </BenefitCard>
+    <BenefitCard
+      tone="cost"
+      title="Per team. Not per person."
+      description="Can’t be bothered to self-host? We’ll do it."
+    >
+      <Fragment slot="metric">
+        {site.hostingPrice}
+        <span class="price-unit">/month</span>
+      </Fragment>
+      <span class="team-stamp" aria-hidden="true">
+        THE WHOLE TEAM ↗
+      </span>
+    </BenefitCard>
+  </div>
+</section>

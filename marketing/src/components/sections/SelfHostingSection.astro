@@ -1,0 +1,18 @@
+---
+import Icon from "@/components/particles/Icon.astro";
+import { site } from "@/lib/site";
+---
+
+<section aria-labelledby="self-hosting-title">
+  <a class="self-hosting" href={site.github}>
+    <div class="hosting-heading">
+      <h2 id="self-hosting-title">
+        Got a server?
+        <br />
+        <span>Give your team a home.</span>
+      </h2>
+      <span class="hosting-button">Self-host Natter</span>
+    </div>
+    <Icon name="arrow-up-right" class="hosting-arrow" strokeWidth={1.5} />
+  </a>
+</section>

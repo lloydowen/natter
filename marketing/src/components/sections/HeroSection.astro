@@ -1,0 +1,26 @@
+---
+import Icon from "@/components/particles/Icon.astro";
+import HeroIllustration from "@/components/molecules/HeroIllustration.astro";
+import { site } from "@/lib/site";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">
+      Your team.
+      <br />
+      Your servers.
+      <br />
+      <span>Your rules.</span>
+    </h1>
+    <p class="intro">
+      Team chat, video calls, and 4K screen sharing. Self-hosted, with your data
+      on your infrastructure.
+    </p>
+    <a class="primary-link" href={site.github}>
+      Explore self-hosting
+      <Icon name="arrow-up-right" class="link-arrow" size={18} />
+    </a>
+  </div>
+  <HeroIllustration />
+</section>

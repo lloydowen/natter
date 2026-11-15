@@ -1,0 +1,188 @@
+---
+import BrandMark from "@/components/particles/BrandMark.astro";
+import CallCharacter from "@/components/particles/CallCharacter.astro";
+import Icon from "@/components/particles/Icon.astro";
+
+const people = [
+  { name: "Alex", variant: "one" },
+  { name: "Jo", variant: "two" },
+  { name: "You", variant: "three" },
+] as const;
+---
+
+<div class="app-preview" aria-hidden="true">
+  <div class="preview-titlebar">
+    <div class="window-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span>
+      <BrandMark /> natter
+    </span>
+    <Icon name="lock-keyhole" size={12} />
+  </div>
+  <div class="preview-body">
+    <div class="preview-sidebar">
+      <div class="preview-workspace">
+        <span class="workspace-icon">g.</span>
+        <strong>Good company</strong>
+        <Icon name="chevron-down" size={13} />
+      </div>
+      <div class="preview-nav-item">
+        <Icon name="message-circle" size={14} /> Messages <span>2</span>
+      </div>
+      <div class="preview-nav-heading">
+        Team spaces <Icon name="plus" size={12} />
+      </div>
+      <div class="preview-nav-item">
+        <Icon name="hash" size={14} /> general
+      </div>
+      <div class="preview-nav-item">
+        <Icon name="hash" size={14} /> design
+      </div>
+      <div class="preview-nav-item">
+        <Icon name="hash" size={14} /> little-wins
+      </div>
+      <div class="preview-nav-heading">
+        Get together <Icon name="plus" size={12} />
+      </div>
+      <div class="preview-nav-item is-selected">
+        <Icon name="volume-2" size={14} /> The studio
+      </div>
+      <div class="preview-people">
+        <span class="mini-person person-one">A</span>
+        <span class="mini-person person-two">J</span>
+        <span class="mini-person person-three">Y</span>
+        <span>3 hanging out</span>
+      </div>
+      <div class="preview-connection">
+        <span class="connection-dot"></span>
+        <span>Connected to your server</span>
+      </div>
+      <div class="preview-profile">
+        <span class="mini-person person-three">Y</span>
+        <span>
+          You <small>Ready to natter</small>
+        </span>
+        <Icon name="headphones" size={14} />
+        <Icon name="settings" size={14} />
+      </div>
+    </div>
+    <div class="preview-call">
+      <div class="preview-room-heading">
+        <span>
+          <Icon name="volume-2" size={16} />
+          <strong>The studio</strong>
+        </span>
+        <span class="preview-live">
+          <span></span> Live
+        </span>
+      </div>
+      <div class="preview-video-grid">
+        {people.map(({ name, variant }) => (
+          <div class={`preview-video video-${variant}`}>
+            <CallCharacter variant={variant} />
+            <span class="participant-name">
+              {name}
+              <Icon name="mic" size={10} />
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="preview-screen">
+        <div class="screen-toolbar">
+          <span>
+            <Icon name="monitor-up" size={12} /> Jo’s screen
+          </span>
+          <span>
+            4K <span class="screen-fps">60 fps</span>
+          </span>
+        </div>
+        <div class="shared-canvas">
+          <span class="canvas-project">
+            Brand refresh <Icon name="ellipsis" size={14} />
+          </span>
+          <div class="canvas-composition">
+            <div>
+              <p>
+                Make room
+                <br />
+                for good ideas.
+              </p>
+              <span>Made together.</span>
+            </div>
+            <div class="canvas-mark">
+              <BrandMark />
+            </div>
+          </div>
+          <div class="canvas-swatches">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <span class="collaborator-cursor">
+            <svg viewBox="0 0 20 24" fill="currentColor">
+              <path d="M2 1v19l5-5 5 8 4-2-5-8h8Z"></path>
+            </svg>
+            <span>Jo</span>
+          </span>
+        </div>
+      </div>
+      <div class="preview-call-controls">
+        <span>
+          <Icon name="mic" size={16} />
+        </span>
+        <span>
+          <Icon name="video" size={17} />
+        </span>
+        <span class="is-sharing">
+          <Icon name="monitor-up" size={16} />
+        </span>
+        <span class="hang-up">
+          <Icon name="phone" size={16} />
+        </span>
+      </div>
+    </div>
+    <div class="preview-chat">
+      <div class="preview-chat-heading">
+        <strong>Room chat</strong>
+        <Icon name="message-circle" size={14} />
+      </div>
+      <span class="preview-chat-date">Today</span>
+      <div class="preview-message">
+        <span class="mini-person person-two">J</span>
+        <div>
+          <strong>
+            Jo <small>10:42</small>
+          </strong>
+          <p>Okay, new direction. Thoughts?</p>
+        </div>
+      </div>
+      <div class="preview-message">
+        <span class="mini-person person-one">A</span>
+        <div>
+          <strong>
+            Alex <small>10:43</small>
+          </strong>
+          <p>That’s the one. Big fan of the little guy.</p>
+          <span class="preview-reaction">✦ 2</span>
+        </div>
+      </div>
+      <div class="preview-message">
+        <span class="mini-person person-three">Y</span>
+        <div>
+          <strong>
+            You <small>10:43</small>
+          </strong>
+          <p>Looks even better in 4K.</p>
+        </div>
+      </div>
+      <div class="preview-composer">
+        <span>Send a little natter...</span>
+        <Icon name="send" size={13} />
+      </div>
+    </div>
+  </div>
+</div>
