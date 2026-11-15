@@ -32,22 +32,20 @@ pnpm dev
 
 Open http://localhost:3000.
 
-## Production / Taxiway
+## Production / Cloudflare Workers
 
-Set the build context to `marketing/`, the Dockerfile to `Dockerfile` within
-that context, and the service port to **3000**. Attach `natter.talk` as the domain
-in Taxiway and configure HTTPS there.
+`pnpm build` writes a static export to `out/`, and `wrangler.jsonc` serves that
+directory from Cloudflare Workers on **natter.talk**. There is no Worker script
+and nothing to configure at runtime.
 
-From the repository root:
+Forgejo deploys on every push to `main` that touches `marketing/`
+(`.forgejo/workflows/deploy-marketing.yml`), using the
+`CLOUDFLARE_LLOYDOWEN_API_TOKEN` secret. To deploy by hand:
 
 ```sh
-docker build -t natter-marketing ./marketing
-docker run --rm -p 3000:3000 natter-marketing
+pnpm build
+pnpm exec wrangler deploy
 ```
-
-The multi-stage image runs Next.js standalone output as a non-root user.
-It listens on `0.0.0.0:3000`; `PORT` can be overridden at runtime.
-No environment variables or external font downloads are required for the page.
 
 ## Checks
 

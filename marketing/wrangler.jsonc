@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "natter-marketing",
+  // Lloyd's own Cloudflare account. CI deploys with CLOUDFLARE_LLOYDOWEN_API_TOKEN (see .forgejo/workflows/deploy-marketing.yml).
+  "account_id": "99dae92b4b298fd6d758a661cd3e57dd",
+  "compatibility_date": "2026-11-15",
+  // The site is a static export, so there is no Worker script: Cloudflare serves ./out directly.
+  "assets": { "directory": "./out", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "natter.talk", "custom_domain": true }],
+  // Only natter.talk serves the site, so search engines never see a second copy on workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+}
